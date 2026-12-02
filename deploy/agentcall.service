@@ -1,0 +1,21 @@
+# /etc/systemd/system/agentcall.service
+[Unit]
+Description=AgentCall API and web app
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=agentcall
+WorkingDirectory=/opt/agentcall/frontend
+EnvironmentFile=-/opt/agentcall/frontend/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -p 3000
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

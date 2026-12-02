@@ -1,0 +1,47 @@
+{
+  "name": "agentcall-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "verify:rpc": "tsx scripts/verify-connection.ts",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run smoke",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "@scalar/api-reference-react": "^0.9.99",
+    "@tanstack/react-query": "^5.108.4",
+    "genlayer-js": "2.0.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "viem": "^2.58.6"
+  },
+  "devDependencies": {
+    "@scalar/openapi-parser": "^0.29.29",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.7",
+    "@types/react": "^19.3.1",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "postcss": "^8.5.33",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "ws": "^8.23.1",
+    "cross-spawn": "^7.1.0"
+  }
+}
